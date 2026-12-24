@@ -67,7 +67,7 @@ npm install
 npm run dev                 # web app on http://localhost:3000
 ```
 
-The seed creates demo data and accounts such as `admin@bidnest.test` and `maya@bidnest.test`; the shared demo password is in [`api/prisma/seed.ts`](api/prisma/seed.ts). It is for local development only. While the API runs with `NODE_ENV=development`, the login page also shows quick-login buttons for the demo accounts; the endpoint behind them does not exist in production.
+The seed creates demo data and accounts such as `admin@bidnest.test` and `maya@bidnest.test`; the shared demo password is in [`api/src/lib/demo.ts`](api/src/lib/demo.ts). It is for local development only. While the API runs with `NODE_ENV=development`, the login page also shows quick-login buttons for the demo accounts; the endpoint behind them does not exist in production.
 
 ### Card payments with Stripe (optional)
 

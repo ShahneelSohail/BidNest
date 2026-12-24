@@ -1,11 +1,11 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { PrismaClient, type ItemStatus } from '@prisma/client';
+import { DEMO_PASSWORD, DEMO_USERS } from '../src/lib/demo';
 import { clearSeedImages, writeSeedImage, type Glyph } from './seed-images';
 
 const prisma = new PrismaClient();
 
-const PASSWORD = process.env.SEED_PASSWORD ?? 'BidNest123!';
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
@@ -28,15 +28,6 @@ interface SeedItem {
   rejectionReason?: string;
 }
 
-const USERS = [
-  { username: 'admin', email: 'admin@bidnest.test', fullName: 'BidNest Admin', role: 'ADMIN' as const },
-  { username: 'maya', email: 'maya@bidnest.test', fullName: 'Maya Fernandez', role: 'USER' as const },
-  { username: 'omar', email: 'omar@bidnest.test', fullName: 'Omar Haddad', role: 'USER' as const },
-  { username: 'lena', email: 'lena@bidnest.test', fullName: 'Lena Berg', role: 'USER' as const },
-  { username: 'noah', email: 'noah@bidnest.test', fullName: 'Noah Kim', role: 'USER' as const },
-  { username: 'ivy', email: 'ivy@bidnest.test', fullName: 'Ivy Okafor', role: 'USER' as const },
-  { username: 'kai', email: 'kai@bidnest.test', fullName: 'Kai Tanaka', role: 'USER' as const },
-];
 
 const BIDDERS = ['noah', 'ivy', 'kai'];
 
@@ -112,9 +103,9 @@ const main = async () => {
   await resetDatabase();
   clearSeedImages();
 
-  const passwordHash = await bcrypt.hash(PASSWORD, 10);
+  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
   const users = new Map<string, number>();
-  for (const user of USERS) {
+  for (const user of DEMO_USERS) {
     const created = await prisma.user.create({ data: { ...user, passwordHash } });
     users.set(user.username, created.id);
   }
@@ -202,8 +193,8 @@ const main = async () => {
     if (winner) await prisma.rating.create({ data: { raterId: winner.bidderId, ratedUserId: userId('maya'), itemId: persianRug, score: 5, comment: 'Exactly as described and packed beautifully.' } });
   }
 
-  console.log(`Seeded ${USERS.length} users, ${categories.size} categories and ${ITEMS.length} items (${ITEMS.filter(item => item.status === 'SOLD').length} sold).`);
-  console.log(`Sign in with any @bidnest.test address, for example admin@bidnest.test. The password is set in prisma/seed.ts (override with SEED_PASSWORD).`);
+  console.log(`Seeded ${DEMO_USERS.length} users, ${categories.size} categories and ${ITEMS.length} items (${ITEMS.filter(item => item.status === 'SOLD').length} sold).`);
+  console.log(`Sign in with any @bidnest.test address, for example admin@bidnest.test. The password is set in src/lib/demo.ts (override with SEED_PASSWORD).`);
 };
 
 main()
