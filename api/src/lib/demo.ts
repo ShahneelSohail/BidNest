@@ -19,3 +19,12 @@ export const restoreDemoLogins = async (prisma: PrismaClient) => {
     await prisma.user.upsert({ where: { email: user.email }, update: { passwordHash, isBlocked: false }, create: { ...user, passwordHash } });
   }
 };
+
+const HOUR = 60 * 60 * 1000;
+
+// Paid lots stay sold, so the console keeps some revenue
+export const reopenDemoAuctions = async (prisma: PrismaClient) => {
+  const closed = await prisma.item.findMany({ where: { status: { in: ['SOLD', 'EXPIRED'] }, order: null }, select: { id: true }, orderBy: { id: 'asc' } });
+  const now = Date.now();
+  await prisma.$transaction(closed.map(({ id }, index) => prisma.item.update({ where: { id }, data: { status: 'ACTIVE', startDate: new Date(now), endDate: new Date(now + (index + 1) * 8 * HOUR) } })));
+};

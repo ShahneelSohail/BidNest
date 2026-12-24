@@ -10,7 +10,7 @@ const schema = z.object({
   CORS_ORIGINS: z.string().default('http://localhost:3000'),
   PUBLIC_API_URL: z.string().default('http://localhost:4000'),
   WEB_URL: z.string().default('http://localhost:3000'),
-  // Public demo only: every start restores the demo accounts' logins
+  // Public demo only: every start restores demo logins and reopens auctions
   DEMO_MODE: z.enum(['true', 'false']).default('false'),
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
